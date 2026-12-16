@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартирний Радар — свіжі квартири з OLX для рієлторів Дніпра</title>
+<meta name="description" content="Бот кожні 10 хвилин перевіряє OLX і M2bomber у вашому районі та надсилає нові квартири в Telegram. Плюс ваш сайт для клієнтів з вашим номером.">
+<meta property="og:title" content="Квартирний Радар — свіжі квартири з OLX раніше за колег">
+<meta property="og:description" content="Нові оголошення у Telegram кожні 10 хвилин + сайт для клієнтів з вашим номером. 1 000 грн + 300 грн/міс.">
+<style>
+/* ===== ЗМІНІТЬ ТУТ: ваш нік у Telegram (без @) ===== */
+:root{--ink:#0b1424;--ink2:#14213d;--mute:#667085;--bg:#f5f7fb;--card:#fff;--line:#e5e9f2;--acc:#2f6bff;--acc2:#e9f0ff;--lime:#c6f432;--ok:#16a34a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:800;font-size:17px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--lime);color:var(--ink)}
+.btn.ghost{border:2px solid rgba(255,255,255,.35);color:#fff}
+.btn.blue{background:var(--acc);color:#fff}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 85% -10%,#2a4bb8 0%,transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 90px;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.01em}
+.radar{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,rgba(198,244,50,.0),rgba(198,244,50,.9) 25%,rgba(198,244,50,0) 26%);border:2px solid var(--lime);position:relative;animation:spin 3s linear infinite}
+.radar:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.radar{animation:none}}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(198,244,50,.14);color:var(--lime);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+h1{font-size:54px;line-height:1.05;margin:18px 0 18px;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--lime)}
+@media(max-width:600px){h1{font-size:38px}}
+.lead{font-size:20px;opacity:.88;max-width:560px;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.price-chip{font-weight:700;opacity:.9;font-size:15px}
+/* phone */
+.phone{background:#0e1621;border-radius:34px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);max-width:390px;margin-left:auto;border:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){.phone{margin:0 auto}}
+.tgtop{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;color:#fff;font-weight:700;font-size:15px}
+.tgtop i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#7c3aed);display:inline-block}
+.tgtop small{display:block;font-weight:500;opacity:.55;font-size:12px}
+.msg{background:#182533;color:#e6edf3;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:10px}
+.msg b{color:#fff}.msg .hl{color:#7ee787}.msg .tag{color:#6ab3f3}
+.photos{display:grid;grid-template-columns:2fr 1fr;gap:4px;border-radius:12px;overflow:hidden;margin-bottom:10px;height:150px}
+.photos div{background:linear-gradient(135deg,#d8c7a8,#b79e7a)}
+.photos div:nth-child(2){background:linear-gradient(135deg,#a8b8d8,#7a8fb7)}
+.mini{font-size:12px;opacity:.55;text-align:right}
+/* sections */
+section{padding:84px 0}
+.kicker{color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+h2{font-size:40px;line-height:1.1;margin:8px 0 14px;letter-spacing:-.02em}
+@media(max-width:600px){h2{font-size:30px}}
+.sub{color:var(--mute);max-width:640px;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.step .n{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:20px}.step p{margin:0;color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat .ic{font-size:28px}.feat h3{font-size:17px;margin:10px 0 4px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#aab4c8}.dark .kicker{color:var(--lime)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.panel h4{margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .img{height:150px;background:linear-gradient(135deg,#e5d6bb,#c4a982);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+.no{position:absolute;top:10px;right:10px;background:rgba(11,20,36,.8);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+.card .b{padding:14px}.card .pr{font-size:22px;font-weight:900}.card .t{font-weight:600}.card .a{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--bg);border-radius:8px;padding:3px 9px;font-size:13px}
+.cbtn{margin-top:12px;display:flex;gap:8px}.cbtn span{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;color:#fff;background:var(--ok)}
+.cbtn span:nth-child(2){background:#229ed9}.cbtn span:nth-child(3){background:#7360f2}
+.kd{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;margin-right:6px}
+.kd.o{background:#dcfce7;color:#166534}.kd.d{background:#e0f2fe;color:#075985}
+.acts{display:flex;gap:8px;margin-top:12px}.acts span{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.acts span:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cap{margin-top:12px;font-size:14px;color:var(--mute)}
+/* price */
+.pricebox{background:var(--card);border:2px solid var(--ink);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:800px){.pricebox{grid-template-columns:1fr}}
+.big{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.03em}.big small{font-size:20px;font-weight:700;color:var(--mute)}
+.plus{font-size:28px;font-weight:900;margin:10px 0}
+.incl{list-style:none;padding:0;margin:0}.incl li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.incl li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
+.final{background:linear-gradient(135deg,var(--ink),#1d3a9a);color:#fff;border-radius:30px;padding:54px 34px;text-align:center}
+.final h2{margin-top:0}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
+</style></head><body>
+
+<div class="hero"><div class="wrap">
+ <div class="nav"><div class="logo"><span class="radar"></span>Квартирний Радар</div>
+  <a class="btn ghost tg-link" href="https://t.me/padayu322" style="padding:10px 16px;font-size:15px">Написати</a></div>
+ <div class="hgrid">
+  <div>
+   <span class="pill">● Для рієлторів Дніпра</span>
+   <h1>Нові квартири з OLX — <em>раніше за колег</em></h1>
+   <p class="lead">Бот кожні 10 хвилин перевіряє OLX і M2bomber у вашому районі й одразу надсилає свіжі оголошення вам у Telegram. Плюс ваш власний сайт для клієнтів — з вашим номером.</p>
+   <div class="ctas">
+    <a class="btn main tg-link" href="https://t.me/padayu322">Підключити бота →</a>
+    <span class="price-chip">1 000 грн + 300 грн/міс</span>
+   </div>
+  </div>
+  <div class="phone" aria-label="Приклад повідомлення в Telegram">
+   <div class="tgtop"><i></i><div>База квартир<small>канал · бот</small></div></div>
+   <div class="photos"><div></div><div></div></div>
+   <div class="msg">
+    <b>🆕 Нова квартира</b> &nbsp;<b>#к128</b><br><br>
+    Дніпро, Новокодацький<br>
+    <i>2-кімнатна з ремонтом, Червоний Камінь</i><br><br>
+    <b>Ціна:</b> 45 000 $<br>
+    <b>Кімнат:</b> 2 кімн.<br>
+    <b>Поверх:</b> 5/9<br>
+    <b>Площа:</b> 54 м²<br><br>
+    👤 <b>Власник</b><br>
+    <span class="hl">⏱ Опубліковано 7 хв тому</span><br>
+    🔗 Оригінал (OLX)<br>
+    👤 Для клієнта: <span class="tag">ваш-сайт/o/128</span>
+    <div class="mini">14:37</div>
+   </div>
+   <div class="msg">📉 <b>#к97</b> ціну знизили: 60 000 $ → <b>55 000 $</b> (−8%)<div class="mini">14:52</div></div>
+  </div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <div class="kicker">Як це працює</div>
+ <h2>Три кроки — і нові квартири самі приходять до вас</h2>
+ <p class="sub">Нічого не потрібно встановлювати. Я все налаштовую сам, ви просто читаєте канал і надсилаєте посилання клієнтам.</p>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>З'явилося оголошення</h3><p>Власник виставив квартиру на OLX у вашому районі.</p></div>
+  <div class="step"><div class="n">2</div><h3>Бот надсилає вам</h3><p>За кілька хвилин воно у вашому Telegram: фото, ціна, поверх, власник чи рієлтор.</p></div>
+  <div class="step"><div class="n">3</div><h3>Ви дзвоните першими</h3><p>А клієнту надсилаєте гарну сторінку квартири — з вашим номером, без контактів продавця.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="kicker">Що ви отримуєте</div>
+ <h2>Усе, що потрібно рієлтору щодня</h2>
+ <p class="sub">Працює саме, навіть коли ваш комп'ютер вимкнений.</p>
+ <div class="feats">
+  <div class="feat"><div class="ic">⚡</div><h3>Кожні 10 хвилин</h3><p>Свіжі оголошення без очікування й ручного пошуку.</p></div>
+  <div class="feat"><div class="ic">👤</div><h3>Власник чи рієлтор</h3><p>Одразу видно, хто продає, щоб не витрачати час.</p></div>
+  <div class="feat"><div class="ic">📉</div><h3>Ціна знижена / продано</h3><p>Бот стежить за старими оголошеннями і повідомляє про зміни.</p></div>
+  <div class="feat"><div class="ic">🏢</div><h3>Тільки потрібне</h3><p>Ваш район, продаж і оренда, фільтр за поверховістю будинку.</p></div>
+  <div class="feat"><div class="ic">🌐</div><h3>Ваш сайт</h3><p>Сторінка з вашим фото, послугами і всіма квартирами — з вашим номером.</p></div>
+  <div class="feat"><div class="ic">🔒</div><h3>Закрита база</h3><p>Тільки для вас, під паролем: оригінали, фільтри, сортування.</p></div>
+  <div class="feat"><div class="ic">📋</div><h3>Підбірки клієнтам</h3><p>Відмітили 5 квартир — отримали одне посилання для клієнта.</p></div>
+  <div class="feat"><div class="ic">✂️</div><h3>Без чужих підписів</h3><p>Імена й контакти інших рієлторів прибираються з описів.</p></div>
+ </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="kicker">Два посилання</div>
+ <h2>Одне — для клієнта, друге — для вас</h2>
+ <p class="sub">Клієнт бачить тільки ваш номер і не може знайти продавця. А у вашій базі — все: оригінали, позначки, підбірки.</p>
+ <div class="two">
+  <div class="panel">
+   <h4>Сайт для клієнта</h4>
+   <div class="card"><div class="img"><span class="badge">Продаж</span><span class="no">№128</span></div>
+    <div class="b"><div class="pr">45 000 $</div><div class="t">2-кімнатна з ремонтом, Червоний Камінь</div><div class="a">Дніпро, Новокодацький</div>
+     <div class="chips"><span class="chip">2 кімн.</span><span class="chip">54 м²</span><span class="chip">поверх 5/9</span></div>
+     <div class="cbtn"><span>Зателефонувати</span><span>Telegram</span><span>Viber</span></div></div></div>
+   <div class="cap">Ваш номер на кожній сторінці. Посилань на OLX немає.</div>
+  </div>
+  <div class="panel">
+   <h4>Ваша закрита база</h4>
+   <div class="card"><div class="img" style="background:linear-gradient(135deg,#c9d6ec,#8ea4cc)"><span class="badge">Продаж · OLX</span><span class="no">#к128</span></div>
+    <div class="b"><div class="pr">45 000 $</div><div class="t">2-кімнатна з ремонтом, Червоний Камінь</div>
+     <div style="margin-top:8px"><span class="kd o">👤 Власник</span><span class="kd d">🆕 7 хв тому</span></div>
+     <div class="acts"><span>Оригінал ↗</span><span>📋 Клієнту</span><span>☑️ У підбірку</span></div></div></div>
+   <div class="cap">Фільтри: кімнати, ціна, площа, поверх, власник/рієлтор, «за останню годину».</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <div class="kicker">Ціна</div>
+ <h2>Простіше, ніж здається</h2>
+ <div class="pricebox">
+  <div>
+   <div class="big">1 000 <small>грн</small></div>
+   <div style="color:var(--mute)">одноразово — налаштування під вас</div>
+   <div class="plus">+ 300 грн / міс</div>
+   <div style="color:var(--mute)">бот працює, я стежу й лагоджу, якщо сайти оголошень щось змінять</div>
+   <div style="margin-top:22px"><a class="btn blue tg-link" href="https://t.me/padayu322">Підключити →</a></div>
+  </div>
+  <ul class="incl">
+   <li>Telegram-канал з новими квартирами кожні 10 хв</li>
+   <li>Ваш сайт з фото, послугами і вашим номером</li>
+   <li>Закрита база з паролем і підбірками</li>
+   <li>Продаж і оренда, ваш район і фільтри</li>
+   <li>Повідомлення «продано» і «ціну знижено»</li>
+   <li>Не сподобається — відключимо будь-коли</li>
+  </ul>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap faq">
+ <div class="kicker">Питання</div>
+ <h2>Часті запитання</h2>
+ <details><summary>Мені щось потрібно встановлювати?</summary><p>Ні. Ви отримуєте Telegram-канал і два посилання: сайт для клієнтів і вашу закриту базу. Все працює в інтернеті.</p></details>
+ <details><summary>Клієнт зможе знайти продавця через мій сайт?</summary><p>На сайті для клієнтів немає посилань на OLX і телефонів продавців — тільки ваш номер. Оригінали бачите лише ви у закритій базі.</p></details>
+ <details><summary>Який район можна підключити?</summary><p>Будь-який район Дніпра (і інших міст, де є OLX). Можна кілька районів, продаж і оренду.</p></details>
+ <details><summary>Скільки чекати налаштування?</summary><p>Зазвичай того ж дня. Від вас — ім'я, телефон, фото, район і що шукати.</p></details>
+ <details><summary>Телефон продавця теж буде?</summary><p>Якщо він є на сторінці оголошення — так. На OLX номер прихований за кнопкою, тому ви відкриваєте оригінал і натискаєте «Показати телефон».</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="final">
+  <h2>Будьте першим, хто дзвонить власнику</h2>
+  <p class="sub" style="margin:0 auto 26px;color:#c9d3e8">Напишіть — покажу, як це виглядає, і підключу ваш район.</p>
+  <a class="btn main tg-link" href="https://t.me/padayu322">Написати в Telegram →</a>
+ </div>
+</div></section>
+
+<footer>© Квартирний Радар · бот для рієлторів</footer>
+
+<script>
+/* ===== ЗМІНІТЬ ТУТ: ваш Telegram-нік без @ ===== */
+const MY_TELEGRAM = "padayu322";
+document.querySelectorAll('.tg-link').forEach(a=>{a.href='https://t.me/'+MY_TELEGRAM+'?text='+encodeURIComponent('Добрий день! Цікавить бот «Квартирний Радар»');a.target='_blank';});
+</script>
+</body></html>
