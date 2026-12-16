@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Квартирний Радар — свіжі квартири з OLX для рієлторів Дніпра</title>
-<meta name="description" content="Бот кожні 10 хвилин перевіряє OLX і M2bomber у вашому районі та надсилає нові квартири в Telegram. Плюс ваш сайт для клієнтів з вашим номером.">
+<title>Квартирний Радар — свіжі квартири з OLX для рієлторів України</title>
+<meta name="description" content="Бот кожні 10 хвилин перевіряє OLX у вашому місті й районі та надсилає нові квартири в Telegram. Плюс ваш сайт для клієнтів з вашим номером.">
 <meta property="og:title" content="Квартирний Радар — свіжі квартири з OLX раніше за колег">
 <meta property="og:description" content="Нові оголошення у Telegram кожні 10 хвилин + сайт для клієнтів з вашим номером. 1 000 грн + 300 грн/міс.">
 <style>
@@ -91,6 +91,23 @@ h2{font-size:40px;line-height:1.1;margin:8px 0 14px;letter-spacing:-.02em}
 .faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
 .final{background:linear-gradient(135deg,var(--ink),#1d3a9a);color:#fff;border-radius:30px;padding:54px 34px;text-align:center}
 .final h2{margin-top:0}
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.revs{grid-template-columns:1fr}}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rev .who{display:flex;gap:14px;align-items:center}
+.rev .av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex:none}
+.rev .nm{font-weight:800;font-size:18px;line-height:1.2}.rev .rl{color:var(--mute);font-size:14px}
+.rev .facts{display:flex;gap:6px;flex-wrap:wrap}.rev .facts span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.rev q{display:block;font-size:17px;quotes:"«" "»"}
+.rev .go{margin-top:auto;font-weight:800;color:var(--acc)}
+.rform{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.rform h3{margin:0 0 4px}.rform p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.rform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:600px){.rform .row{grid-template-columns:1fr}}
+.rform input,.rform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.rform textarea{min-height:110px;resize:vertical;margin-bottom:12px}
+.rform button{border:0;cursor:pointer;font-family:inherit}
+.rform .err{color:#b42318;font-size:14px;margin-left:10px}
 footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
 </style></head><body>
 
@@ -99,9 +116,9 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
   <a class="btn ghost tg-link" href="https://t.me/padayu322" style="padding:10px 16px;font-size:15px">Написати</a></div>
  <div class="hgrid">
   <div>
-   <span class="pill">● Для рієлторів Дніпра</span>
+   <span class="pill">● Для рієлторів України</span>
    <h1>Нові квартири з OLX — <em>раніше за колег</em></h1>
-   <p class="lead">Бот кожні 10 хвилин перевіряє OLX і M2bomber у вашому районі й одразу надсилає свіжі оголошення вам у Telegram. Плюс ваш власний сайт для клієнтів — з вашим номером.</p>
+   <p class="lead">Бот кожні 10 хвилин перевіряє OLX у вашому місті й районі й одразу надсилає свіжі оголошення вам у Telegram. Плюс ваш власний сайт для клієнтів — з вашим номером.</p>
    <div class="ctas">
     <a class="btn main tg-link" href="https://t.me/padayu322">Підключити бота →</a>
     <span class="price-chip">1 000 грн + 300 грн/міс</span>
@@ -112,9 +129,9 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
    <div class="photos"><div></div><div></div></div>
    <div class="msg">
     <b>🆕 Нова квартира</b> &nbsp;<b>#к128</b><br><br>
-    Дніпро, Новокодацький<br>
-    <i>2-кімнатна з ремонтом, Червоний Камінь</i><br><br>
-    <b>Ціна:</b> 45 000 $<br>
+    Київ, Оболонський<br>
+    <i>2-кімнатна з ремонтом, біля метро</i><br><br>
+    <b>Ціна:</b> 68 000 $<br>
     <b>Кімнат:</b> 2 кімн.<br>
     <b>Поверх:</b> 5/9<br>
     <b>Площа:</b> 54 м²<br><br>
@@ -164,7 +181,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
   <div class="panel">
    <h4>Сайт для клієнта</h4>
    <div class="card"><div class="img"><span class="badge">Продаж</span><span class="no">№128</span></div>
-    <div class="b"><div class="pr">45 000 $</div><div class="t">2-кімнатна з ремонтом, Червоний Камінь</div><div class="a">Дніпро, Новокодацький</div>
+    <div class="b"><div class="pr">68 000 $</div><div class="t">2-кімнатна з ремонтом, біля метро</div><div class="a">Київ, Оболонський</div>
      <div class="chips"><span class="chip">2 кімн.</span><span class="chip">54 м²</span><span class="chip">поверх 5/9</span></div>
      <div class="cbtn"><span>Зателефонувати</span><span>Telegram</span><span>Viber</span></div></div></div>
    <div class="cap">Ваш номер на кожній сторінці. Посилань на OLX немає.</div>
@@ -172,12 +189,26 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
   <div class="panel">
    <h4>Ваша закрита база</h4>
    <div class="card"><div class="img" style="background:linear-gradient(135deg,#c9d6ec,#8ea4cc)"><span class="badge">Продаж · OLX</span><span class="no">#к128</span></div>
-    <div class="b"><div class="pr">45 000 $</div><div class="t">2-кімнатна з ремонтом, Червоний Камінь</div>
+    <div class="b"><div class="pr">68 000 $</div><div class="t">2-кімнатна з ремонтом, біля метро</div>
      <div style="margin-top:8px"><span class="kd o">👤 Власник</span><span class="kd d">🆕 7 хв тому</span></div>
      <div class="acts"><span>Оригінал ↗</span><span>📋 Клієнту</span><span>☑️ У підбірку</span></div></div></div>
    <div class="cap">Фільтри: кімнати, ціна, площа, поверх, власник/рієлтор, «за останню годину».</div>
   </div>
  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="kicker">Відгуки</div>
+ <h2>Вже працюють з Радаром</h2>
+ <p class="sub">Це справжні сайти рієлторів, зроблені ботом. Відкрийте й подивіться, як це виглядає для клієнта.</p>
+ <div class="revs" id="revs"></div>
+ <form class="rform" id="rform">
+  <h3>Залиште відгук</h3>
+  <p>Відгук прийде мені в Telegram, і після перевірки я додам його на цю сторінку.</p>
+  <div class="row"><input id="r-name" placeholder="Ваше ім'я" maxlength="60"><input id="r-city" placeholder="Місто" maxlength="60"></div>
+  <textarea id="r-text" placeholder="Як вам бот?" maxlength="1000"></textarea>
+  <button class="btn blue" type="submit">Надіслати відгук →</button><span class="err" id="r-err"></span>
+ </form>
 </div></section>
 
 <section id="price"><div class="wrap">
@@ -207,7 +238,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
  <h2>Часті запитання</h2>
  <details><summary>Мені щось потрібно встановлювати?</summary><p>Ні. Ви отримуєте Telegram-канал і два посилання: сайт для клієнтів і вашу закриту базу. Все працює в інтернеті.</p></details>
  <details><summary>Клієнт зможе знайти продавця через мій сайт?</summary><p>На сайті для клієнтів немає посилань на OLX і телефонів продавців — тільки ваш номер. Оригінали бачите лише ви у закритій базі.</p></details>
- <details><summary>Який район можна підключити?</summary><p>Будь-який район Дніпра (і інших міст, де є OLX). Можна кілька районів, продаж і оренду.</p></details>
+ <details><summary>Який район можна підключити?</summary><p>Будь-яке місто й район України, де є оголошення на OLX. Можна кілька районів, продаж і оренду. Єдиний виняток — Новокодацький район Дніпра: він уже зайнятий, туди нових рієлторів не підключаю.</p></details>
  <details><summary>Скільки чекати налаштування?</summary><p>Зазвичай того ж дня. Від вас — ім'я, телефон, фото, район і що шукати.</p></details>
  <details><summary>Телефон продавця теж буде?</summary><p>Якщо він є на сторінці оголошення — так. На OLX номер прихований за кнопкою, тому ви відкриваєте оригінал і натискаєте «Показати телефон».</p></details>
 </div></section>
@@ -226,5 +257,31 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
 /* ===== ЗМІНІТЬ ТУТ: ваш Telegram-нік без @ ===== */
 const MY_TELEGRAM = "padayu322";
 document.querySelectorAll('.tg-link').forEach(a=>{a.href='https://t.me/'+MY_TELEGRAM+'?text='+encodeURIComponent('Добрий день! Цікавить бот «Квартирний Радар»');a.target='_blank';});
+
+/* ===== ВІДГУКИ: додавайте нові в цей список =====
+   text — слова людини (порожньо, поки відгуку немає) */
+const REVIEWS = [
+ {name:"Наталі", role:"Рієлтор, «Натали АН Эксклюзив в Недвижимости», Дніпро",
+  facts:["7+ років","696+ угод"], site:"https://natali-exclusive.github.io", text:""},
+ {name:"Оксана", role:"Експерт з нерухомості, Дніпро",
+  facts:["20+ років","400+ угод"], site:"https://oksana-expert.github.io", text:""}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('revs').innerHTML=REVIEWS.map(r=>`<div class="rev">
+ <div class="who"><div class="av">${esc(r.name[0])}</div><div><div class="nm">${esc(r.name)}</div><div class="rl">${esc(r.role)}</div></div></div>
+ ${r.facts&&r.facts.length?`<div class="facts">${r.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+ ${r.text?`<q>${esc(r.text)}</q>`:''}
+ ${r.site?`<a class="go" href="${esc(r.site)}" target="_blank" rel="noopener">Подивитись її сайт →</a>`:''}
+</div>`).join('');
+document.getElementById('rform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const name=v('r-name'),city=v('r-city'),text=v('r-text');
+ const err=document.getElementById('r-err');
+ if(!name||!text){err.textContent="Напишіть ім'я та відгук";return;}
+ err.textContent='';
+ const msg='Відгук для «Квартирного Радара»\nІм\'я: '+name+(city?'\nМісто: '+city:'')+'\n\n'+text;
+ window.open('https://t.me/'+MY_TELEGRAM+'?text='+encodeURIComponent(msg),'_blank');
+});
 </script>
 </body></html>
