@@ -230,7 +230,7 @@ footer p:first-child{margin-right:auto}
 i.sk{height:.8em;vertical-align:-.06em;margin:.2em 0}
 .scene i.sk,.blue i.sk{background-color:#5A7D9C}
 .tx i.sk{display:block;height:1em;margin:0 0 .6em}
-div.sk{display:block}
+div.sk,img.sk{display:block}
 div.ph:not(.sk){background:var(--steel) url(img/vikno.svg) center/auto 58% no-repeat}
 .nodata #post,.nodata #rows,.nodata .feed .cap,.nodata #hto .n{display:none}
 .w5{width:4.2em}.w7{width:7em}.w9{width:10em}.w12{width:14em;max-width:100%}

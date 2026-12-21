@@ -184,6 +184,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); S = null; cv.
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = shape; if (S) { const sh = innerWidth / innerHeight < .8 ? 'tall' : 'wide'; if (sh !== w) { hideTag(); build(); } else { S.resize(); setKeys(); } } measure(); dirty = true; }, 120); });
 
 /* ---------- останні знахідки ---------- */
+const NOTE = $('#feednote').textContent; let waiting = true;
 function feed() {
   const list = [...flats].sort((a, b) => b.n - a.n), day = list.filter(f => f.born > (live ? Date.now() : seen) - 2 * 864e5), src = (day.length > 7 ? day : list).slice(0, 6), pic = (f, s) => f.img ? `<img class="ph sk" loading="lazy" referrerpolicy="no-referrer" alt="Фото квартири" src="${esc(f.img.replace(/;s=\d+x\d+/, ';s=' + s))}">` : '<div class="ph"></div>';
   if (!src.length) return; const f = src[0], where = f.district >= 0 ? `Дніпро, ${DISTRICTS[f.district].id} район` : 'Дніпро';
@@ -191,7 +192,7 @@ function feed() {
   $('#rows').innerHTML = src.slice(1).map(f => `<li>${pic(f, '400x300')}<div class="tx"><p class="pp"><a href="${page(f)}" target="_blank" rel="noopener">${money(f)}${f.deal ? '/міс' : ''}</a></p><p>${params(f)}</p><p class="w">${f.district >= 0 ? DISTRICTS[f.district].id + ' район' : 'Дніпро'}${f.born ? ', ' + ago(f.born) : ''}</p></div></li>`).join('');
   $$('#post img,#rows img').forEach(i => { const ok = () => { i.classList.remove('sk'); if (stub(i)) i.replaceWith(Object.assign(document.createElement('div'), { className: 'ph' })); }; i.onload = ok; i.onerror = ok; if (i.complete) ok(); });
   $('#post').removeAttribute('aria-busy'); $('#rows').removeAttribute('aria-busy');
-  if (!live) $('#feednote').textContent = `Сайт Наталі зараз не відповідає, тому це знімок бази: ${when(seen)}.`;
+  $('#feednote').textContent = live ? NOTE : waiting ? `Жива база ще вантажиться, поки що це її знімок: ${when(seen)}.` : `Сайт Наталі зараз не відповідає, тому це знімок бази: ${when(seen)}.`;
 }
 
 /* ---------- вічко ---------- */
@@ -238,16 +239,22 @@ function noData() {
 /* ---------- старт ---------- */
 measure(); requestAnimationFrame(frame);
 const snap = fetch('data/snapshot.json').then(r => r.json()), sign = Promise.race([document.fonts.load("800 semi-expanded 40px 'Science Gothic'", 'КВАРТИРНИЙ'), new Promise(r => setTimeout(r, 1800))]).catch(() => 0);
-const news = Promise.allSettled([liveNatali(), liveOksana()]);
+const fromNatali = liveNatali(), fromOksana = liveOksana(); fromNatali.catch(() => 0); fromOksana.catch(() => 0);
 (async () => {
   const [j] = await Promise.all([snap.catch(() => null), sign]); await new Promise(r => requestAnimationFrame(r)); build();
   if (j && !live) { seen = Date.parse(j.at); useFlats(j.flats.map(fromSnap)); }
   if (S) { cv.classList.add('on'); if (map) sweep(); }
-  const [a, b] = await news;
-  if (a.status === 'fulfilled') { live = true; const first = !map; useFlats(a.value.D); setCount('natali', flats.length); setTime('natali', a.value.at); if (S) first ? sweep() : relight(() => .4 + Math.random() * 1.6); }
-  else if (j) { setCount('natali', j.natali); setTime('natali', new Date(j.at)); }
-  if (b.status === 'fulfilled' && b.value.n) { setCount('oksana', b.value.n); setTime('oksana', b.value.at); } else if (j) { setCount('oksana', j.oksana); setTime('oksana', new Date(j.oksanaAt)); }
-  if (flats.length) { counts(); feed(); } else noData();
+  let oksana = false;
+  const old = () => {  // поки живих даних немає, показуємо знімок з його датою
+    if (!j) return;
+    if (!live) { setCount('natali', j.natali); setTime('natali', new Date(j.at)); counts(); feed(); }
+    if (!oksana) { setCount('oksana', j.oksana); setTime('oksana', new Date(j.oksanaAt)); }
+  };
+  const slow = setTimeout(old, Math.max(0, 2500 - performance.now()));  // рахуємо від відкриття сторінки
+  await Promise.allSettled([
+    fromNatali.then(v => { live = true; const first = !map; useFlats(v.D); setCount('natali', flats.length); setTime('natali', v.at); feed(); if (S) first ? sweep() : relight(() => .4 + Math.random() * 1.6); }),
+    fromOksana.then(v => { if (v.n) { oksana = true; setCount('oksana', v.n); setTime('oksana', v.at); } })]);
+  clearTimeout(slow); waiting = false; if (flats.length) old(); else noData();
   measure();
 })();
 addEventListener('load', measure); document.fonts.ready.then(measure);
