@@ -1,287 +1,259 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Квартирний Радар — свіжі квартири з OLX для рієлторів України</title>
-<meta name="description" content="Бот кожні 10 хвилин перевіряє OLX у вашому місті й районі та надсилає нові квартири в Telegram. Плюс ваш сайт для клієнтів з вашим номером.">
-<meta property="og:title" content="Квартирний Радар — свіжі квартири з OLX раніше за колег">
-<meta property="og:description" content="Нові оголошення у Telegram кожні 10 хвилин + сайт для клієнтів з вашим номером. 1 500 грн + 500 грн/міс.">
-<style>
-/* ===== ЗМІНІТЬ ТУТ: ваш нік у Telegram (без @) ===== */
-:root{--ink:#0b1424;--ink2:#14213d;--mute:#667085;--bg:#f5f7fb;--card:#fff;--line:#e5e9f2;--acc:#2f6bff;--acc2:#e9f0ff;--lime:#c6f432;--ok:#16a34a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:800;font-size:17px;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--lime);color:var(--ink)}
-.btn.ghost{border:2px solid rgba(255,255,255,.35);color:#fff}
-.btn.blue{background:var(--acc);color:#fff}
-/* hero */
-.hero{background:radial-gradient(1200px 600px at 85% -10%,#2a4bb8 0%,transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 90px;overflow:hidden}
-.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.01em}
-.radar{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,rgba(198,244,50,.0),rgba(198,244,50,.9) 25%,rgba(198,244,50,0) 26%);border:2px solid var(--lime);position:relative;animation:spin 3s linear infinite}
-.radar:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--lime)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.radar{animation:none}}
-.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
-@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
-.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(198,244,50,.14);color:var(--lime);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
-h1{font-size:54px;line-height:1.05;margin:18px 0 18px;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--lime)}
-@media(max-width:600px){h1{font-size:38px}}
-.lead{font-size:20px;opacity:.88;max-width:560px;margin:0 0 28px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.price-chip{font-weight:700;opacity:.9;font-size:15px}
-/* phone */
-.phone{background:#0e1621;border-radius:34px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);max-width:390px;margin-left:auto;border:1px solid rgba(255,255,255,.08)}
-@media(max-width:900px){.phone{margin:0 auto}}
-.tgtop{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;color:#fff;font-weight:700;font-size:15px}
-.tgtop i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#7c3aed);display:inline-block}
-.tgtop small{display:block;font-weight:500;opacity:.55;font-size:12px}
-.msg{background:#182533;color:#e6edf3;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:10px}
-.msg b{color:#fff}.msg .hl{color:#7ee787}.msg .tag{color:#6ab3f3}
-.photos{display:grid;grid-template-columns:2fr 1fr;gap:4px;border-radius:12px;overflow:hidden;margin-bottom:10px;height:150px}
-.photos div{background:linear-gradient(135deg,#d8c7a8,#b79e7a)}
-.photos div:nth-child(2){background:linear-gradient(135deg,#a8b8d8,#7a8fb7)}
-.mini{font-size:12px;opacity:.55;text-align:right}
-/* sections */
-section{padding:84px 0}
-.kicker{color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
-h2{font-size:40px;line-height:1.1;margin:8px 0 14px;letter-spacing:-.02em}
-@media(max-width:600px){h2{font-size:30px}}
-.sub{color:var(--mute);max-width:640px;margin:0 0 36px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.step .n{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-bottom:14px}
-.step h3{margin:0 0 6px;font-size:20px}.step p{margin:0;color:var(--mute)}
-.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:960px){.feats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.feats{grid-template-columns:1fr}}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.feat .ic{font-size:28px}.feat h3{font-size:17px;margin:10px 0 4px}.feat p{margin:0;color:var(--mute);font-size:15px}
-.dark{background:var(--ink);color:#fff}.dark .sub{color:#aab4c8}.dark .kicker{color:var(--lime)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.panel{background:#fff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.panel h4{margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.card{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card .img{height:150px;background:linear-gradient(135deg,#e5d6bb,#c4a982);position:relative}
-.badge{position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
-.no{position:absolute;top:10px;right:10px;background:rgba(11,20,36,.8);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
-.card .b{padding:14px}.card .pr{font-size:22px;font-weight:900}.card .t{font-weight:600}.card .a{color:var(--mute);font-size:14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--bg);border-radius:8px;padding:3px 9px;font-size:13px}
-.cbtn{margin-top:12px;display:flex;gap:8px}.cbtn span{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;color:#fff;background:var(--ok)}
-.cbtn span:nth-child(2){background:#229ed9}.cbtn span:nth-child(3){background:#7360f2}
-.kd{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;margin-right:6px}
-.kd.o{background:#dcfce7;color:#166534}.kd.d{background:#e0f2fe;color:#075985}
-.acts{display:flex;gap:8px;margin-top:12px}.acts span{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--line)}
-.acts span:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}
-.cap{margin-top:12px;font-size:14px;color:var(--mute)}
-/* price */
-.pricebox{background:var(--card);border:2px solid var(--ink);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-@media(max-width:800px){.pricebox{grid-template-columns:1fr}}
-.big{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.03em}.big small{font-size:20px;font-weight:700;color:var(--mute)}
-.plus{font-size:28px;font-weight:900;margin:10px 0}
-.incl{list-style:none;padding:0;margin:0}.incl li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
-.incl li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
-.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
-.final{background:linear-gradient(135deg,var(--ink),#1d3a9a);color:#fff;border-radius:30px;padding:54px 34px;text-align:center}
-.final h2{margin-top:0}
-.revs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:800px){.revs{grid-template-columns:1fr}}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.rev .who{display:flex;gap:14px;align-items:center}
-.rev .av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex:none}
-.rev .nm{font-weight:800;font-size:18px;line-height:1.2}.rev .rl{color:var(--mute);font-size:14px}
-.rev .facts{display:flex;gap:6px;flex-wrap:wrap}.rev .facts span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
-.rev q{display:block;font-size:17px;quotes:"«" "»"}
-.rev .go{margin-top:auto;font-weight:800;color:var(--acc)}
-.rform{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.rform h3{margin:0 0 4px}.rform p{margin:0 0 16px;color:var(--mute);font-size:15px}
-.rform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-@media(max-width:600px){.rform .row{grid-template-columns:1fr}}
-.rform input,.rform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.rform textarea{min-height:110px;resize:vertical;margin-bottom:12px}
-.rform button{border:0;cursor:pointer;font-family:inherit}
-.rform .err{color:#b42318;font-size:14px;margin-left:10px}
-footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 0 50px}
-</style></head><body>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квартирний Радар: нові квартири вашого району в Telegram</title>
+<meta name="description" content="Робот для рієлторів. Обходить OLX, DOM.RIA та M2bomber кожні 10-15 хвилин, надсилає свіжі оголошення в Telegram і веде ваш власний сайт для клієнтів.">
+<meta name="theme-color" content="#2B527C">
+<link rel="canonical" href="https://kvartyrnyi-radar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://kvartyrnyi-radar.github.io/">
+<meta property="og:title" content="Нова квартира у вашому районі? Ви вже знаєте.">
+<meta property="og:description" content="Кожне жовте вікно тут справжнє: це квартира з живої бази рієлторки. Погасіть зайве й залиште свої.">
+<meta property="og:image" content="https://kvartyrnyi-radar.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/sg-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/arsenal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="city.js">
+<link rel="preload" href="data/snapshot.json" as="fetch" crossorigin>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#ostanni">Перейти до змісту</a>
+<canvas id="city" aria-hidden="true"></canvas>
 
-<div class="hero"><div class="wrap">
- <div class="nav"><div class="logo"><span class="radar"></span>Квартирний Радар</div>
-  <a class="btn ghost tg-link" href="https://t.me/padayu322" style="padding:10px 16px;font-size:15px">Написати</a></div>
- <div class="hgrid">
-  <div>
-   <span class="pill">● Для рієлторів України</span>
-   <h1>Нові квартири з OLX — <em>раніше за колег</em></h1>
-   <p class="lead">Бот кожні 10 хвилин перевіряє OLX у вашому місті й районі й одразу надсилає свіжі оголошення вам у Telegram. Плюс ваш власний сайт для клієнтів — з вашим номером.</p>
-   <div class="ctas">
-    <a class="btn main tg-link" href="https://t.me/padayu322">Підключити бота →</a>
-    <span class="price-chip">1 500 грн + 500 грн/міс</span>
-   </div>
-  </div>
-  <div class="phone" aria-label="Приклад повідомлення в Telegram">
-   <div class="tgtop"><i></i><div>База квартир<small>канал · бот</small></div></div>
-   <div class="photos"><div></div><div></div></div>
-   <div class="msg">
-    <b>🆕 Нова квартира</b> &nbsp;<b>#к128</b><br><br>
-    Київ, Оболонський<br>
-    <i>2-кімнатна з ремонтом, біля метро</i><br><br>
-    <b>Ціна:</b> 68 000 $<br>
-    <b>Кімнат:</b> 2 кімн.<br>
-    <b>Поверх:</b> 5/9<br>
-    <b>Площа:</b> 54 м²<br><br>
-    👤 <b>Власник</b><br>
-    <span class="hl">⏱ Опубліковано 7 хв тому</span><br>
-    🔗 Оригінал (OLX)<br>
-    👤 Для клієнта: <span class="tag">ваш-сайт/o/128</span>
-    <div class="mini">14:37</div>
-   </div>
-   <div class="msg">📉 <b>#к97</b> ціну знизили: 60 000 $ → <b>55 000 $</b> (−8%)<div class="mini">14:52</div></div>
-  </div>
- </div>
-</div></div>
+<header class="top" id="top">
+  <a class="brand" href="#start">Квартирний Радар</a>
+  <nav aria-label="Розділи">
+    <a href="#filtr">Спробувати</a>
+    <a href="#dveri">Як працює</a>
+    <a href="#tsina">Ціна</a>
+    <a class="go" href="#zayava">Підключити район</a>
+  </nav>
+</header>
 
-<section><div class="wrap">
- <div class="kicker">Як це працює</div>
- <h2>Три кроки — і нові квартири самі приходять до вас</h2>
- <p class="sub">Нічого не потрібно встановлювати. Я все налаштовую сам, ви просто читаєте канал і надсилаєте посилання клієнтам.</p>
- <div class="steps">
-  <div class="step"><div class="n">1</div><h3>З'явилося оголошення</h3><p>Власник виставив квартиру на OLX у вашому районі.</p></div>
-  <div class="step"><div class="n">2</div><h3>Бот надсилає вам</h3><p>За кілька хвилин воно у вашому Telegram: фото, ціна, поверх, власник чи рієлтор.</p></div>
-  <div class="step"><div class="n">3</div><h3>Ви дзвоните першими</h3><p>А клієнту надсилаєте гарну сторінку квартири — з вашим номером, без контактів продавця.</p></div>
- </div>
-</div></section>
+<main>
+  <section class="scene" id="start">
+    <h1><span class="q"><span>Нова квартира</span> <span>у вашому районі?</span></span> <span class="a">Ви вже знаєте.</span></h1>
+    <div class="plate intro">
+      <p>Робот обходить OLX, DOM.RIA та M2bomber кожні 10-15 хвилин і надсилає рієлтору свіжі оголошення в Telegram.</p>
+      <p class="live">Жовті вікна справжні, натисніть <span class="nb">будь-яке</span>. Це <b data-count="natali"><i class="sk w5"></i></b> квартир Дніпра з бази рієлторки Наталі, оновленої <span data-time="natali"><i class="sk w5"></i></span>.</p>
+      <p class="acts"><a class="btn" href="#zayava">Підключити мій район</a> <a class="lnk demo" href="#filtr">Погасити зайві вікна</a> <a class="lnk pr" href="#tsina">Ціна: 1 500 грн, далі 500 на місяць</a></p>
+    </div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap">
- <div class="kicker">Що ви отримуєте</div>
- <h2>Усе, що потрібно рієлтору щодня</h2>
- <p class="sub">Працює саме, навіть коли ваш комп'ютер вимкнений.</p>
- <div class="feats">
-  <div class="feat"><div class="ic">⚡</div><h3>Кожні 10 хвилин</h3><p>Свіжі оголошення без очікування й ручного пошуку.</p></div>
-  <div class="feat"><div class="ic">👤</div><h3>Власник чи рієлтор</h3><p>Одразу видно, хто продає, щоб не витрачати час.</p></div>
-  <div class="feat"><div class="ic">📉</div><h3>Ціна знижена / продано</h3><p>Бот стежить за старими оголошеннями і повідомляє про зміни.</p></div>
-  <div class="feat"><div class="ic">🏢</div><h3>Тільки потрібне</h3><p>Ваш район, продаж і оренда, фільтр за поверховістю будинку.</p></div>
-  <div class="feat"><div class="ic">🌐</div><h3>Ваш сайт</h3><p>Сторінка з вашим фото, послугами і всіма квартирами — з вашим номером.</p></div>
-  <div class="feat"><div class="ic">🔒</div><h3>Закрита база</h3><p>Тільки для вас, під паролем: оригінали, фільтри, сортування.</p></div>
-  <div class="feat"><div class="ic">📋</div><h3>Підбірки клієнтам</h3><p>Відмітили 5 квартир — отримали одне посилання для клієнта.</p></div>
-  <div class="feat"><div class="ic">✂️</div><h3>Без чужих підписів</h3><p>Імена й контакти інших рієлторів прибираються з описів.</p></div>
- </div>
-</div></section>
+  <section class="scene" id="filtr" aria-labelledby="h-filtr">
+    <div class="stick">
+      <form class="plate panel" id="flt" onsubmit="return false">
+          <h2 id="h-filtr">Залиште світло тільки там, де ваші клієнти</h2>
+          <div class="row">
+            <fieldset><legend>Що шукаєте</legend>
+              <button type="button" class="win" data-deal="0" aria-pressed="true">Продаж</button><button type="button" class="win" data-deal="1" aria-pressed="true">Оренда</button>
+            </fieldset>
+            <fieldset><legend>Кімнат</legend>
+              <button type="button" class="win" data-rooms="1" aria-pressed="false">1</button><button type="button" class="win" data-rooms="2" aria-pressed="false">2</button><button type="button" class="win" data-rooms="3" aria-pressed="false">3</button><button type="button" class="win" data-rooms="4" aria-pressed="false">4+</button>
+            </fieldset>
+          </div>
+          <label class="price"><span>Ціна</span> <output id="maxout">будь-яка</output><input type="range" id="max" min="0" max="8" step="1" value="8" aria-label="Найбільша ціна"></label>
+          <fieldset class="ds"><legend>Район Дніпра</legend><div id="ds"></div><select id="dsel" aria-label="Район Дніпра"></select></fieldset>
+          <p class="res" aria-live="polite"><b id="hits"><i class="sk w5"></i></b> <span id="fresh"></span></p>
+          <a class="btn" id="want" href="#zayava">Хочу такий фільтр</a>
+      </form>
+    </div>
+  </section>
 
-<section class="dark"><div class="wrap">
- <div class="kicker">Два посилання</div>
- <h2>Одне — для клієнта, друге — для вас</h2>
- <p class="sub">Клієнт бачить тільки ваш номер і не може знайти продавця. А у вашій базі — все: оригінали, позначки, підбірки.</p>
- <div class="two">
-  <div class="panel">
-   <h4>Сайт для клієнта</h4>
-   <div class="card"><div class="img"><span class="badge">Продаж</span><span class="no">№128</span></div>
-    <div class="b"><div class="pr">68 000 $</div><div class="t">2-кімнатна з ремонтом, біля метро</div><div class="a">Київ, Оболонський</div>
-     <div class="chips"><span class="chip">2 кімн.</span><span class="chip">54 м²</span><span class="chip">поверх 5/9</span></div>
-     <div class="cbtn"><span>Зателефонувати</span><span>Telegram</span><span>Viber</span></div></div></div>
-   <div class="cap">Ваш номер на кожній сторінці. Посилань на OLX немає.</div>
-  </div>
-  <div class="panel">
-   <h4>Ваша закрита база</h4>
-   <div class="card"><div class="img" style="background:linear-gradient(135deg,#c9d6ec,#8ea4cc)"><span class="badge">Продаж · OLX</span><span class="no">#к128</span></div>
-    <div class="b"><div class="pr">68 000 $</div><div class="t">2-кімнатна з ремонтом, біля метро</div>
-     <div style="margin-top:8px"><span class="kd o">👤 Власник</span><span class="kd d">🆕 7 хв тому</span></div>
-     <div class="acts"><span>Оригінал ↗</span><span>📋 Клієнту</span><span>☑️ У підбірку</span></div></div></div>
-   <div class="cap">Фільтри: кімнати, ціна, площа, поверх, власник/рієлтор, «за останню годину».</div>
-  </div>
- </div>
-</div></section>
+  <section class="scene" id="doby" aria-labelledby="h-doby">
+    <div class="stick">
+      <div class="col">
+        <h2 id="h-doby">За дві доби зникає майже половина</h2>
+      </div>
+      <div class="clock plate">
+        <p class="big" aria-hidden="true"><b id="hrs">0</b> <span id="hrsw">годин</span></p>
+        <p class="lf" id="left" aria-hidden="true">Світяться всі 109</p>
+        <p>Тут 109 квартир, які власники здавали в Дніпрі з 19 по 22 грудня. Гортайте: години йдуть, вікна гаснуть.</p>
+        <p class="src">Власне спостереження. 32 оголошення зникли в нас на очах, решта ще висіла, тому частку пораховано статистично.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="reviews"><div class="wrap">
- <div class="kicker">Відгуки</div>
- <h2>Вже працюють з Радаром</h2>
- <p class="sub">Це справжні сайти рієлторів, зроблені ботом. Відкрийте й подивіться, як це виглядає для клієнта.</p>
- <div class="revs" id="revs"></div>
- <form class="rform" id="rform">
-  <h3>Залиште відгук</h3>
-  <p>Відгук прийде мені в Telegram, і після перевірки я додам його на цю сторінку.</p>
-  <div class="row"><input id="r-name" placeholder="Ваше ім'я" maxlength="60"><input id="r-city" placeholder="Місто" maxlength="60"></div>
-  <textarea id="r-text" placeholder="Як вам бот?" maxlength="1000"></textarea>
-  <button class="btn blue" type="submit">Надіслати відгук →</button><span class="err" id="r-err"></span>
- </form>
-</div></section>
+  <section class="hall" id="ostanni" aria-labelledby="h-ost">
+    <div class="wrap feed">
+      <div class="feed-a">
+        <h2 id="h-ost">Останнє, що знайшов робот</h2>
+        <p id="feednote">Список завантажено щойно, просто із сайту Наталі. Оновіть сторінку за чверть години, і він буде іншим.</p>
+        <article class="post" id="post" aria-busy="true"><div class="ph sk"></div><div class="tx"><i class="sk w9"></i><i class="sk w12"></i><i class="sk w7"></i></div></article>
+        <p class="cap">Приблизно такий вигляд матиме пост у вашому каналі. Номер у ньому тільки ваш.</p>
+      </div>
+      <ol class="rows" id="rows" aria-busy="true">
+        <li><div class="ph sk"></div><div class="tx"><i class="sk w7"></i><i class="sk w12"></i></div></li>
+        <li><div class="ph sk"></div><div class="tx"><i class="sk w5"></i><i class="sk w9"></i></div></li>
+        <li><div class="ph sk"></div><div class="tx"><i class="sk w7"></i><i class="sk w12"></i></div></li>
+        <li><div class="ph sk"></div><div class="tx"><i class="sk w5"></i><i class="sk w9"></i></div></li>
+        <li><div class="ph sk"></div><div class="tx"><i class="sk w7"></i><i class="sk w12"></i></div></li>
+      </ol>
+    </div>
+  </section>
 
-<section id="price"><div class="wrap">
- <div class="kicker">Ціна</div>
- <h2>Простіше, ніж здається</h2>
- <div class="pricebox">
-  <div>
-   <div class="big">1 500 <small>грн</small></div>
-   <div style="color:var(--mute)">одноразово — налаштування під вас</div>
-   <div class="plus">+ 500 грн / міс</div>
-   <div style="color:var(--mute)">бот працює, я стежу й лагоджу, якщо сайти оголошень щось змінять</div>
-   <div style="margin-top:22px"><a class="btn blue tg-link" href="https://t.me/padayu322">Підключити →</a></div>
-  </div>
-  <ul class="incl">
-   <li>Telegram-канал з новими квартирами кожні 10 хв</li>
-   <li>Ваш сайт з фото, послугами і вашим номером</li>
-   <li>Закрита база з паролем і підбірками</li>
-   <li>Продаж і оренда, ваш район і фільтри</li>
-   <li>Повідомлення «продано» і «ціну знижено»</li>
-   <li>Не сподобається — відключимо будь-коли</li>
-  </ul>
- </div>
-</div></section>
+  <section class="hall painted" id="dveri" aria-labelledby="h-dv">
+    <div class="wrap">
+      <h2 id="h-dv" class="lines"><span>Клієнт бачить вас.</span> <span>Ви бачите все.</span></h2>
+      <p class="lead">Для кожної знайденої квартири робот робить дві сторінки. Одну ви надсилаєте клієнту, друга лежить у вашій базі під паролем. Посуньте вічко.</p>
+      <div class="door" id="door">
+        <div class="side client">
+          <figure><svg class="room" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Малюнок: кімната з диваном, килимом на стіні й вікном на сусідній будинок"><use href="#room"/></svg></figure>
+          <div class="body">
+            <p class="pr">68 000 $</p>
+            <p class="pa">2 кімнати, 54 м², 5 поверх із 9</p>
+            <p>Дніпро, Соборний район. Світла, тепла, поруч зупинка. Меблі лишаються, килим ні.</p>
+            <dl><div><dt>Телефонуйте</dt><dd>Ваше ім’я, ваш номер</dd></div><div><dt>Де ще є ця квартира</dt><dd>Тут клієнт нічого не бачить</dd></div><div><dt>Ціна</dt><dd>68 000 $</dd></div></dl>
+          </div>
+        </div>
+        <div class="side own" aria-hidden="true">
+          <figure><svg class="room nightroom" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg></figure>
+          <div class="body">
+            <p class="pr">68 000 $</p>
+            <p class="pa">Продавець: власник квартири</p>
+            <p>З опису прибрано чужий телефон і підпис агентства. Ви дзвонили 14 грудня, квартира справжня.</p>
+            <dl><div><dt>Телефон власника</dt><dd>050 XXX XX XX</dd></div><div><dt>Де ще є ця квартира</dt><dd>OLX, DOM.RIA, M2bomber</dd></div><div><dt>Ціна</dt><dd>Була 71 000 $ до 12 грудня</dd></div></dl>
+          </div>
+        </div>
+        <div class="lens" id="lens" tabindex="0" role="button" aria-label="Вічко. Рухайте стрілками, щоб побачити дані з вашої бази"></div>
+      </div>
+      <p class="under"><button type="button" class="btn dark" id="flip" aria-pressed="false">Відчинити двері навстіж</button> <span>Приклад оголошення. Справжні телефони тут не показуємо.</span></p>
+    </div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap faq">
- <div class="kicker">Питання</div>
- <h2>Часті запитання</h2>
- <details><summary>Мені щось потрібно встановлювати?</summary><p>Ні. Ви отримуєте Telegram-канал і два посилання: сайт для клієнтів і вашу закриту базу. Все працює в інтернеті.</p></details>
- <details><summary>Клієнт зможе знайти продавця через мій сайт?</summary><p>На сайті для клієнтів немає посилань на OLX і телефонів продавців — тільки ваш номер. Оригінали бачите лише ви у закритій базі.</p></details>
- <details><summary>Який район можна підключити?</summary><p>Будь-яке місто й район України, де є оголошення на OLX. Можна кілька районів, продаж і оренду. Єдиний виняток — Новокодацький район Дніпра: він уже зайнятий, туди нових рієлторів не підключаю.</p></details>
- <details><summary>Скільки чекати налаштування?</summary><p>Зазвичай того ж дня. Від вас — ім'я, телефон, фото, район і що шукати.</p></details>
- <details><summary>Телефон продавця теж буде?</summary><p>Якщо він є на сторінці оголошення — так. На OLX номер прихований за кнопкою, тому ви відкриваєте оригінал і натискаєте «Показати телефон».</p></details>
-</div></section>
+  <section class="hall" id="sprava" aria-labelledby="h-sp">
+    <div class="wrap">
+      <h2 id="h-sp">Далі робот стежить сам</h2>
+      <div class="story">
+        <div><svg class="strip" viewBox="0 0 470 104" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Малюнок: у вікні опустили жалюзі"><use href="#stina"/><use href="#wd" x="12" y="16"/><use href="#wd" x="104" y="16"/><use href="#wb" x="196" y="16"/><use href="#wd" x="288" y="16"/><use href="#wd" x="380" y="16"/></svg><p><b>Ціна впала</b> У канал приходить «Ціну знижено» зі старою й новою сумою. Гарний привід зателефонувати клієнту, який вагався.</p></div>
+        <div><svg class="strip" viewBox="0 0 470 104" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Малюнок: одне вікно в ряду погасло"><use href="#stina"/><use href="#wl" x="12" y="16"/><use href="#wl" x="104" y="16"/><use href="#wd" x="196" y="16"/><use href="#wl" x="288" y="16"/><use href="#wl" x="380" y="16"/></svg><p><b>Квартиру продали</b> Робот помічає, що оголошення зникло, і сам прибирає її з вашого сайту. Клієнт не питатиме про те, чого вже немає.</p></div>
+        <div><svg class="strip" viewBox="0 0 470 104" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Малюнок: замість трьох вікон світиться одне"><use href="#stina"/><use href="#wd" x="12" y="16"/><use href="#wo" x="104" y="16"/><use href="#wl" x="196" y="16"/><use href="#wo" x="288" y="16"/><use href="#wd" x="380" y="16"/></svg><p><b>Та сама квартира на трьох сайтах</b> У базі вона одна. А якщо надіслати посилання, робот пошукає інші оголошення про неї й підкаже, яке з них від власника.</p></div>
+        <div><svg class="strip" viewBox="0 0 470 104" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Малюнок: світяться п’ять вікон"><use href="#stina"/><use href="#wl" x="12" y="16"/><use href="#wl" x="104" y="16"/><use href="#wl" x="196" y="16"/><use href="#wl" x="288" y="16"/><use href="#wl" x="380" y="16"/></svg><p><b>Клієнт просить варіанти</b> Позначаєте в базі п’ять квартир і отримуєте одне посилання на підбірку. З вашим іменем і номером.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap">
- <div class="final">
-  <h2>Будьте першим, хто дзвонить власнику</h2>
-  <p class="sub" style="margin:0 auto 26px;color:#c9d3e8">Напишіть — покажу, як це виглядає, і підключу ваш район.</p>
-  <a class="btn main tg-link" href="https://t.me/padayu322">Написати в Telegram →</a>
- </div>
-</div></section>
+  <section class="hall blue" id="hto" aria-labelledby="h-ht">
+    <div class="wrap">
+      <h2 id="h-ht">Уже працює у двох рієлторок</h2>
+      <div class="two">
+        <article class="addr">
+          <h3>Наталі</h3>
+          <p>Агентство «Ексклюзив в Нерухомості», Дніпро. Понад 7 років у професії.</p>
+          <p class="n"><b data-count="natali"><i class="sk w5"></i></b> квартир у базі, оновлено <span data-time="natali"><i class="sk w5"></i></span></p>
+          <blockquote>Бот сподобався, нові оголошення приходять кожні 10 хв. Є сайт для клієнтів і окремий для мене</blockquote>
+          <a href="https://natali-exclusive.github.io" target="_blank" rel="noopener">Відкрити сайт Наталі</a>
+        </article>
+        <article class="addr">
+          <h3>Оксана</h3>
+          <p>Експерт з нерухомості, Дніпро. Понад 20 років у професії.</p>
+          <p class="n"><b data-count="oksana"><i class="sk w5"></i></b> квартир у базі, оновлено <span data-time="oksana"><i class="sk w5"></i></span></p>
+          <a href="https://oksana-expert.github.io" target="_blank" rel="noopener">Відкрити сайт Оксани</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<footer>© Квартирний Радар · бот для рієлторів</footer>
+  <section class="hall oil" id="tsina" aria-labelledby="h-ts">
+    <div class="wrap price2">
+      <div>
+        <h2 id="h-ts">Скільки це коштує</h2>
+        <p class="lead">Ціна одна для всіх. У неї входять канал, сайт із вашим фото й номером, закрита база, фільтри та ремонт, коли сайти оголошень щось змінюють.</p>
+        <p class="lead">Не сподобається, відключимо <span class="nb">будь-коли</span>.</p>
+      </div>
+      <form class="bill" id="bill" onsubmit="return false" aria-label="Розрахунок вартості">
+        <p class="bh">Квитанція за Квартирний Радар</p>
+        <table>
+          <thead><tr><th scope="col">Послуга</th><th scope="col">Кількість</th><th scope="col">Сума, грн</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Підключення</th><td>1 раз</td><td>1 500</td></tr>
+            <tr><th scope="row">Робота, 500 грн на місяць</th><td><span class="step"><button type="button" id="less" aria-label="Менше місяців">−</button><output id="mon">6</output><button type="button" id="more" aria-label="Більше місяців">+</button></span></td><td id="msum">3 000</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2" id="totl">Разом за 6 місяців</th><td id="tot">4 500</td></tr></tfoot>
+        </table>
+        <p class="feeline">Якщо ваша комісія з угоди <label><input id="fee" inputmode="numeric" value="20 000" aria-label="Ваша комісія з угоди, грн"> грн</label>, одна угода оплачує <b id="pays">37 місяців</b> роботи.</p>
+      </form>
+    </div>
+  </section>
 
-<script>
-/* ===== ЗМІНІТЬ ТУТ: ваш Telegram-нік без @ ===== */
-const MY_TELEGRAM = "padayu322";
-document.querySelectorAll('.tg-link').forEach(a=>{a.href='https://t.me/'+MY_TELEGRAM+'?text='+encodeURIComponent('Добрий день! Цікавить бот «Квартирний Радар»');a.target='_blank';});
+  <section class="hall board" id="zayava" aria-labelledby="h-za">
+    <div class="wrap ask2">
+      <div>
+        <h2 id="h-za">Впишіть свій район</h2>
+        <p class="lead">Покажу, який вигляд матимуть канал, сайт і база саме для нього.</p>
+      </div>
+      <div class="note">
+        <form id="ask" autocomplete="on">
+          <p class="letter">Добрий день! Мене звати <span class="nw"><input name="name" autocomplete="given-name" placeholder="ім’я" aria-label="Ваше ім’я" size="9">,</span> я працюю з нерухомістю в місті <span class="nw"><input name="city" autocomplete="address-level2" placeholder="місто" aria-label="Місто" size="10">.</span> Мій район: <span class="nw"><input name="area" placeholder="один або кілька" aria-label="Район або кілька районів" size="16">.</span> Шукаю
+            <span class="pick"><button type="button" class="ck" data-k="sale" aria-pressed="true">продаж</button> <button type="button" class="ck" data-k="rent" aria-pressed="false">оренду</button>,</span> <span class="nw"><input name="what" placeholder="1-2 кімнати до 60 000 $" aria-label="Кімнати й ціна" size="24">.</span> Покажіть, будь ласка, як це працюватиме в мене.</p>
+          <p class="busy" id="busy" role="status" hidden>Новокодацький район Дніпра вже зайнятий, там працює Наталі. Решта районів вільні.</p>
+          <p class="send"><button class="btn" type="submit">Відкрити Telegram із цим текстом</button> <button type="button" class="lnk dk" id="copy">Скопіювати текст</button></p>
+          <p class="tiny">Сайт нічого не зберігає: текст одразу відкриється у вашому Telegram, надіслати його вирішуєте ви. <a href="pryvatnist.html">Політика даних</a></p>
+        </form>
+        <div class="tear" aria-label="Відривні смужки з контактом" id="tear"></div>
+      </div>
+    </div>
+  </section>
 
-/* ===== ВІДГУКИ: додавайте нові в цей список =====
-   text — слова людини (порожньо, поки відгуку немає) */
-const REVIEWS = [
- {name:"Наталі", role:"Рієлтор, «Натали АН Эксклюзив в Недвижимости», Дніпро",
-  facts:["7+ років","696+ угод"], site:"https://natali-exclusive.github.io", text:"Бот сподобався, нові оголошення приходять кожні 10 хв. Є сайт для клієнтів і окремий для мене"},
- {name:"Оксана", role:"Експерт з нерухомості, Дніпро",
-  facts:["20+ років","400+ угод"], site:"https://oksana-expert.github.io", text:""}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('revs').innerHTML=REVIEWS.map(r=>`<div class="rev">
- <div class="who"><div class="av">${esc(r.name[0])}</div><div><div class="nm">${esc(r.name)}</div><div class="rl">${esc(r.role)}</div></div></div>
- ${r.facts&&r.facts.length?`<div class="facts">${r.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
- ${r.text?`<q>${esc(r.text)}</q>`:''}
- ${r.site?`<a class="go" href="${esc(r.site)}" target="_blank" rel="noopener">Подивитись її сайт →</a>`:''}
-</div>`).join('');
-document.getElementById('rform').addEventListener('submit',e=>{
- e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const name=v('r-name'),city=v('r-city'),text=v('r-text');
- const err=document.getElementById('r-err');
- if(!name||!text){err.textContent="Напишіть ім'я та відгук";return;}
- err.textContent='';
- const msg='Відгук для «Квартирного Радара»\nІм\'я: '+name+(city?'\nМісто: '+city:'')+'\n\n'+text;
- window.open('https://t.me/'+MY_TELEGRAM+'?text='+encodeURIComponent(msg),'_blank');
-});
-</script>
-</body></html>
+  <section class="hall" id="pytannia" aria-labelledby="h-py">
+    <div class="wrap">
+      <h2 id="h-py">Що зазвичай питають</h2>
+      <dl class="faq">
+        <div><dt>Треба щось встановлювати?</dt><dd>Ні. Ви отримуєте Telegram-канал і два посилання: сайт для клієнтів і закриту базу. Працює, навіть коли ваш комп’ютер вимкнений.</dd></div>
+        <div><dt>Скільки чекати на запуск?</dt><dd>Зазвичай той самий день. Від вас потрібні ім’я, телефон, фото, район і що саме шукати.</dd></div>
+        <div><dt>Чи вільний мій район?</dt><dd>Зайнятий лише Новокодацький район Дніпра. Підійде будь-яке місто України, де є оголошення на OLX, можна взяти кілька районів одразу.</dd></div>
+        <div><dt>Телефон власника теж буде?</dt><dd>Так, якщо він є на сторінці оголошення. На OLX номер схований за кнопкою, тому відкриваєте оригінал і натискаєте «Показати телефон».</dd></div>
+        <div><dt>Клієнт зможе вийти на продавця сам?</dt><dd>На вашому сайті немає посилань на OLX і чужих телефонів. Оригінали видно тільки в закритій базі.</dd></div>
+        <div><dt>А якщо OLX щось змінить?</dt><dd>Таке буває. Я стежу за роботом і лагоджу його, це входить у щомісячні 500 грн.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="nich" aria-labelledby="h-ni">
+    <div class="endcol">
+      <h2 id="h-ni">О третій ночі робот теж працює</h2>
+      <p class="onsky">Поки ви спите, він перевіряє сайти. Напишіть сьогодні, зазвичай запуск займає один день.</p>
+      <p><a class="btn" href="#zayava">Підключити мій район</a></p>
+    </div>
+    <footer>
+      <p>Квартирний Радар, 2026</p>
+      <p><a href="https://t.me/padayu322" target="_blank" rel="noopener">Telegram @padayu322</a></p>
+      <p><a href="oferta.html">Договір оферти</a></p>
+      <p><a href="pryvatnist.html">Політика даних</a></p>
+    </footer>
+  </section>
+</main>
+
+<aside class="tag" id="tag" hidden aria-live="polite"></aside>
+<div class="wire" id="wire" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="stina"><path d="M0 0h470v104H0z" fill="#7F96AC"/><path d="M0 0h470v4H0zM0 98h470v6H0zM5 0h2v104h-2zM97 0h2v104h-2zM189 0h2v104h-2zM281 0h2v104h-2zM373 0h2v104h-2zM465 0h2v104h-2z" fill="#6C849C"/></g>
+<g id="wl"><path d="M0 0h78v66H0z" fill="#C9D6DD"/><path d="M5 5h68v56H5z" fill="#FFC65C"/><path d="M5 5h13v56H5zM60 5h13v56H60z" fill="#E98A3C"/><path d="M34 16h10v6H34z" fill="#FFF3D0"/><path d="M29 5h4v56h-4zM45 5h4v56h-4z" fill="#C9D6DD"/></g>
+<g id="wd"><path d="M0 0h78v66H0z" fill="#C9D6DD"/><path d="M5 5h68v56H5z" fill="#1E3A58"/><path d="M5 5h15v56H5z" fill="#2B4B6C"/><path d="M29 5h4v56h-4zM45 5h4v56h-4z" fill="#C9D6DD"/></g>
+<g id="wb"><path d="M0 0h78v66H0z" fill="#C9D6DD"/><path d="M5 5h68v56H5z" fill="#FFC65C"/><path d="M5 5h68v31H5z" fill="#EEF2EE"/><path d="M5 11h68v2H5zM5 18h68v2H5zM5 25h68v2H5zM5 32h68v4H5z" fill="#C9B78E"/><path d="M38 36h2v9h-2z" fill="#A8432D"/><path d="M29 5h4v56h-4zM45 5h4v56h-4z" fill="#C9D6DD"/></g>
+<g id="wo"><path d="M1.5 1.5h75v63h-75z" fill="none" stroke="#DCE5E8" stroke-width="3" stroke-dasharray="8 6"/></g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="room" viewBox="0 0 600 560">
+<path d="M0 0h600v560H0z" fill="var(--rs)"/><path d="M0 0h600L490 76H110z" fill="var(--rc)"/><path d="M110 76h380v344H110z" fill="var(--rw)"/><path d="M110 420h380l110 100v40H0v-40z" fill="var(--rf)"/><path d="M109.80000000000001 420L-204 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M141.5 420L-120 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M173.2 420L-36 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M204.9 420L48 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M236.6 420L132 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M268.3 420L216 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M300.0 420L300 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M331.7 420L384 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M363.4 420L468 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M395.1 420L552 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M426.8 420L636 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M458.5 420L720 560" stroke="var(--rk)" stroke-width="2.5"/><path d="M490.2 420L804 560" stroke="var(--rk)" stroke-width="2.5"/>
+<path d="M0 500L110 408h380l110 92v20L490 420H110L0 520z" fill="var(--rk)"/>
+<path d="M322 128h142v164H322z" fill="var(--rn)"/><path d="M332 138h122v144H332z" fill="var(--ro)"/><path d="M338 150h10v12h-10z" fill="var(--rl)"/><path d="M338 171h10v12h-10z" fill="var(--rl)"/><path d="M338 192h10v12h-10z" fill="var(--rd)"/><path d="M338 213h10v12h-10z" fill="var(--rd)"/><path d="M338 234h10v12h-10z" fill="var(--rl)"/><path d="M338 255h10v12h-10z" fill="var(--rl)"/><path d="M355 150h10v12h-10z" fill="var(--rd)"/><path d="M355 171h10v12h-10z" fill="var(--rl)"/><path d="M355 192h10v12h-10z" fill="var(--rl)"/><path d="M355 213h10v12h-10z" fill="var(--rd)"/><path d="M355 234h10v12h-10z" fill="var(--rd)"/><path d="M355 255h10v12h-10z" fill="var(--rl)"/><path d="M372 150h10v12h-10z" fill="var(--rd)"/><path d="M372 171h10v12h-10z" fill="var(--rd)"/><path d="M372 192h10v12h-10z" fill="var(--rl)"/><path d="M372 213h10v12h-10z" fill="var(--rl)"/><path d="M372 234h10v12h-10z" fill="var(--rd)"/><path d="M372 255h10v12h-10z" fill="var(--rd)"/><path d="M389 150h10v12h-10z" fill="var(--rl)"/><path d="M389 171h10v12h-10z" fill="var(--rd)"/><path d="M389 192h10v12h-10z" fill="var(--rd)"/><path d="M389 213h10v12h-10z" fill="var(--rl)"/><path d="M389 234h10v12h-10z" fill="var(--rl)"/><path d="M389 255h10v12h-10z" fill="var(--rd)"/><path d="M406 150h10v12h-10z" fill="var(--rl)"/><path d="M406 171h10v12h-10z" fill="var(--rl)"/><path d="M406 192h10v12h-10z" fill="var(--rd)"/><path d="M406 213h10v12h-10z" fill="var(--rd)"/><path d="M406 234h10v12h-10z" fill="var(--rl)"/><path d="M406 255h10v12h-10z" fill="var(--rl)"/><path d="M423 150h10v12h-10z" fill="var(--rd)"/><path d="M423 171h10v12h-10z" fill="var(--rl)"/><path d="M423 192h10v12h-10z" fill="var(--rl)"/><path d="M423 213h10v12h-10z" fill="var(--rd)"/><path d="M423 234h10v12h-10z" fill="var(--rd)"/><path d="M423 255h10v12h-10z" fill="var(--rl)"/><path d="M440 150h10v12h-10z" fill="var(--rd)"/><path d="M440 171h10v12h-10z" fill="var(--rd)"/><path d="M440 192h10v12h-10z" fill="var(--rl)"/><path d="M440 213h10v12h-10z" fill="var(--rl)"/><path d="M440 234h10v12h-10z" fill="var(--rd)"/><path d="M440 255h10v12h-10z" fill="var(--rd)"/><path d="M388 128h8v164h-8zM322 184h142v6H322z" fill="var(--rn)"/><path d="M312 292h162v12H312z" fill="var(--rn)"/>
+<path d="M330 330h126v60H330z" fill="var(--rn)"/><path d="M342 336h4v48h-4z" fill="var(--rs)"/><path d="M360 336h4v48h-4z" fill="var(--rs)"/><path d="M378 336h4v48h-4z" fill="var(--rs)"/><path d="M396 336h4v48h-4z" fill="var(--rs)"/><path d="M414 336h4v48h-4z" fill="var(--rs)"/><path d="M432 336h4v48h-4z" fill="var(--rs)"/>
+<path d="M300 104h40v252l-30 8zM446 104h40l-10 260-30-8z" fill="var(--rt)"/><path d="M292 98h202v7H292z" fill="var(--rk)"/>
+<path d="M130 132h150v128H130z" fill="var(--k1)"/><path d="M139 141h132v110H139z" fill="var(--k2)"/><path d="M147 149h116v94H147z" fill="var(--k1)"/><path d="M176 196l14 -28 14 28 -14 28z" fill="var(--k3)"/><path d="M183 196l7 -14 7 14 -7 14z" fill="var(--k2)"/><path d="M205 196l14 -28 14 28 -14 28z" fill="var(--k3)"/><path d="M212 196l7 -14 7 14 -7 14z" fill="var(--k2)"/><path d="M133 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M141 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M149 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M157 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M165 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M173 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M181 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M189 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M197 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M205 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M213 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M221 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M229 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M237 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M245 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M253 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M261 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M269 260v9" stroke="var(--k3)" stroke-width="2"/><path d="M277 260v9" stroke="var(--k3)" stroke-width="2"/>
+<path d="M118 312h176v64H118z" fill="var(--d1)"/><path d="M106 336h24v70h-24zM282 336h24v70h-24z" fill="var(--d2)"/><path d="M130 366h152v38H130z" fill="var(--d2)"/><path d="M205 366h2v38h-2z" fill="var(--d1)"/><path d="M112 406h10v12h-10zM290 406h10v12h-10z" fill="var(--rk)"/>
+<path d="M232 366c-2-16 6-26 18-26l3-9 7 7 8-6 1 12c8 5 9 14 5 22z" fill="var(--kt)"/><path d="M299 0h3v70h-3z" fill="var(--rk)"/><path d="M262 92l22-24h32l22 24z" fill="var(--rl)"/><path d="M262 92h76v5h-76z" fill="var(--rk)"/>
+<path d="M500 470h44l-7 52h-30z" fill="var(--k1)"/><path d="M522 470c-4-46-34-62-46-66 6 32 20 52 40 66zM522 470c0-54 14-84 26-94 8 34-4 72-20 94zM524 470c8-28 32-42 52-44-8 24-24 40-46 46z" fill="var(--d1)"/>
+</symbol></svg>
+<noscript><style>#city,.sk,.lens,#flt,.clock{display:none!important}body{background:#2B527C url(img/poster.jpg) center bottom/cover fixed}</style></noscript>
+</body>
+</html>
