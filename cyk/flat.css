@@ -1,0 +1,11 @@
+/* Wersja bez 3D (brak WebGL albo JavaScriptu): zwykła strona z jednym obrazem zegarka. */
+section, .pin { height: auto; }
+.pin { position: static; padding: clamp(2.5rem, 7vw, 6rem) var(--m); }
+#start .pin { min-height: 100vh; }
+.txt, .wide, .cap, .cap:first-child, .cap[data-part] { position: static; translate: none; width: auto; max-width: 44rem; }
+[data-t] { opacity: 1; }
+#srodek .pin { display: grid; gap: 1.5rem; }
+@media (min-aspect-ratio: 21/20) { #srodek { background: url(img/czesci.webp) 96% 50% / 46vw auto no-repeat; } }
+#scene { position: absolute; opacity: 1; height: 100vh; background: url(img/poster.webp) 66% 40% / auto 80vh no-repeat; }
+#stol, #regul, #hear, #lead, #word2, #listen, .hint, nav button { display: none; }
+@media (max-aspect-ratio: 21/20) { #scene { background-size: auto 62vh; background-position: 50% 12vh; } }

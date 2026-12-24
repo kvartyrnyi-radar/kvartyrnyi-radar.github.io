@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyk, serwis zegarków mechanicznych</title>
+<meta name="description" content="Przewijasz, a zegarek rozkręca się na 84 części i składa z powrotem. Projekt pokazowy: strona zmyślonego warsztatu, model 3D narysowany w kodzie.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B80F2E">
+<meta property="og:title" content="Cyk. Rozkręcimy twój zegarek.">
+<meta property="og:description" content="Przewijasz, a zegarek rozkręca się na 84 części i składa z powrotem.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://kvartyrnyi-radar.github.io/cyk/">
+<meta property="og:image" content="https://kvartyrnyi-radar.github.io/cyk/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/brygada-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/three.module.min.js">
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/watch.js">
+<link rel="modulepreload" href="js/geo.js">
+<link rel="modulepreload" href="js/mats.js">
+</head>
+<body>
+<a class="skip" href="#cena">Przejdź do wyceny</a>
+
+<div class="back" aria-hidden="true">
+  <div class="word" id="word1"><i>C</i><i>Y</i><i>K</i></div>
+  <div id="hear"><canvas id="wave"></canvas></div>
+  <div class="word" id="word2"><i>C</i><i>Y</i><i>K</i></div>
+</div>
+<canvas id="scene" role="img" aria-label="Zegarek mechaniczny. Podczas przewijania rozkłada się na części, a potem składa z powrotem."></canvas>
+<svg id="lead" aria-hidden="true"><path/><path/><circle r="6"/></svg>
+
+<header>
+  <a class="logo" href="#start">Cyk</a>
+  <nav aria-label="Ustawienia i wycena">
+    <button type="button" id="light" aria-pressed="false">Zgaś światło</button>
+    <button type="button" id="sound" aria-pressed="false">Włącz dźwięk</button>
+    <a href="#cena">Wyceń serwis</a>
+  </nav>
+</header>
+
+<main>
+  <section id="start">
+    <div class="pin">
+      <h1><span class="ln">Rozkręcimy</span> <span class="ln">twój zegarek.</span></h1>
+      <div class="aside">
+        <p>Na <span data-n>84</span> części. Umyjemy, naoliwimy i&nbsp;złożymy tak, żeby znowu chodził.</p>
+        <p class="act"><a class="btn" href="#cena">Wyceń serwis</a> <span class="hint">Przewiń i&nbsp;rozkręć</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sluch">
+    <div class="pin">
+      <div class="txt low">
+        <h2><span class="ln">Najpierw</span> <span class="ln">słuchamy.</span></h2>
+        <p>Zanim zdejmiemy dekiel, zegarek leży pod mikrofonem. Po samym tykaniu słychać brud, suchy olej i&nbsp;krzywy włos.</p>
+        <p><button type="button" class="btn" id="listen">Posłuchaj</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="srodek">
+    <div class="pin">
+      <div class="cap" data-t="-.4 .17"><h2><span class="ln">W środku</span> <span class="ln">jest ładniej.</span></h2></div>
+      <div class="cap" data-t=".23 .4" data-part="ruby"><h3>Rubiny</h3><p>Jest ich siedemnaście. Osie kręcą się w&nbsp;nich jak w&nbsp;łożyskach i&nbsp;prawie się nie ścierają.</p></div>
+      <div class="cap" data-t=".43 .59" data-part="wlos"><h3>Włos</h3><p>Cieńszy od ludzkiego. Wystarczy go trącić pęsetą, a&nbsp;zegarek myli się o&nbsp;minuty dziennie.</p></div>
+      <div class="cap" data-t=".62 .77" data-part="balans"><h3>Balans</h3><p>Uderza 432&nbsp;000 razy na dobę. Kiedy staje on, staje wszystko.</p></div>
+      <div class="cap" data-t=".8 .93" data-part="sprezyna"><h3>Sprężyna</h3><p>Czterdzieści centymetrów stali zwinięte w&nbsp;bębnie. Starcza na prawie dwie doby.</p></div>
+    </div>
+  </section>
+
+  <section id="stol">
+    <div class="pin">
+      <div class="part" aria-live="polite">
+        <h2 id="pname"><span data-n>84</span> części na stole</h2>
+        <p id="pinfo">Najedź na dowolną, powiemy, co robi.</p>
+      </div>
+    </div>
+    <ul class="sr" id="plist"></ul>
+  </section>
+
+  <section id="olej">
+    <div class="pin">
+      <div class="txt low">
+        <h2><span class="ln">Olej kładziemy</span> <span class="ln">igłą.</span></h2>
+        <p>Kropla jest mniejsza niż ziarnko maku. Za duża szkodzi tak samo jak żadna.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sklad">
+    <div class="pin">
+      <div class="txt low" data-t=".44 9">
+        <h2><span class="ln">Wymieniamy</span> <span class="ln">tylko to,</span> <span class="ln">co zużyte.</span></h2>
+        <p>Resztę myjemy i&nbsp;składamy z&nbsp;powrotem. Stare części oddajemy w&nbsp;woreczku.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="regul">
+    <div class="pin">
+      <div class="txt mid">
+        <h2><span class="ln">Teraz ty.</span></h2>
+        <p>Ten zegarek spieszy 47 sekund na dobę. Przesuń regulator, aż linia się wyprostuje.</p>
+        <canvas id="tape" aria-hidden="true"></canvas>
+        <label class="sr" for="reg">Regulator chodu</label>
+        <input type="range" id="reg" min="-100" max="100" step="1" value="0" aria-describedby="rate">
+        <p class="ends"><span>Zwolnij</span><span>Przyspiesz</span></p>
+        <p class="rate" id="rate" role="status"><b>+47</b> <span>sekund na dobę</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cena">
+    <div class="pin">
+      <form class="txt mid wide" action="#koniec">
+        <h2 class="sr">Wycena serwisu</h2>
+        <p class="say">Mam <span class="sel"><select id="kind" aria-label="Jaki masz zegarek">
+          <option value="automat">automat</option>
+          <option value="reczny">zegarek nakręcany</option>
+          <option value="chrono">chronograf</option>
+          <option value="stary">zegarek po dziadku</option>
+        </select></span>,<br>który <span class="sel"><select id="fault" aria-label="Co mu dolega">
+          <option value="spieszy">się spieszy</option>
+          <option value="pozni">się późni</option>
+          <option value="stoi">stoi</option>
+          <option value="para">zaparował</option>
+          <option value="rysy">ma rysy</option>
+        </select></span>.</p>
+        <div role="status">
+          <p class="sum"><b id="when">3 dni</b> <span>i</span> <b><span id="cost">140</span> zł</b></p>
+          <p id="why">Pewnie wystarczy regulacja.</p>
+        </div>
+        <p class="nar">Najpierw dzwonimy z&nbsp;wyceną. Bez twojej zgody niczego nie odkręcamy.</p>
+        <p><button class="btn">Umów wizytę</button></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="koniec">
+    <div class="pin">
+      <h2><span class="ln">Cyk</span> <span class="ln">nie istnieje.</span></h2>
+      <div class="aside">
+        <p>To projekt pokazowy, ceny też są zmyślone. Zegarek z&nbsp;<span data-n>84</span> części rysuje kod, bez zdjęć i&nbsp;gotowych modeli. I&nbsp;naprawdę chodzi.</p>
+        <p class="act"><a class="btn" href="https://useme.com/pl/roles/contractor/742052/" rel="noopener">Zamów taką stronę</a> <a href="https://kvartyrnyi-radar.github.io" rel="noopener">Zobacz inny projekt 3D</a></p>
+        <p class="small">Bez ciasteczek i&nbsp;zbierania danych.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<noscript><link rel="stylesheet" href="flat.css"></noscript>
+<script type="module" src="js/main.js" onerror="document.head.insertAdjacentHTML('beforeend','<link rel=stylesheet href=flat.css>')"></script>
+</body>
+</html>
