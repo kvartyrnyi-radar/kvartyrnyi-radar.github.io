@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DH Tęcza, Kielce: spacer po parterze</title>
+<meta name="description" content="Przykład spaceru po parterze Domu Handlowego Tęcza zaaranżowanym na centrum medyczne. Działa w przeglądarce, na telefonie i komputerze.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5f6f7b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spacer po parterze DH Tęcza w Kielcach">
+<meta property="og:description" content="Przykład: parter domu handlowego jako centrum medyczne. Otwiera się w przeglądarce, na telefonie i komputerze.">
+<meta property="og:image" content="https://kvartyrnyi-radar.github.io/spacer/okladka.jpg">
+<meta property="og:url" content="https://kvartyrnyi-radar.github.io/spacer/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="laduje">
+<canvas id="widok" tabindex="0" aria-label="Model parteru. Strzałki poruszają, przeciąganie obraca widok."></canvas>
+<div id="etykiety"></div>
+
+<header>
+  <h1>DH Tęcza, Kielce</h1>
+  <p>Parter zaaranżowany na centrum medyczne</p>
+</header>
+
+<nav id="dzialy" aria-label="Działy"></nav>
+
+<section id="karta" aria-live="polite" hidden>
+  <h2></h2>
+  <p class="fakty"><span class="metry"></span><span class="status"></span></p>
+  <p class="opis"></p>
+  <div class="akcje">
+    <button id="prowadz">Prowadź od wejścia</button>
+    <button id="stan">Stań w środku</button>
+  </div>
+  <button id="link">Kopiuj link do tego miejsca</button>
+  <button id="zamknij" aria-label="Zamknij kartę"></button>
+</section>
+
+<div id="chodzik">
+  <button id="gora">Widok z góry</button>
+  <button id="dokad" aria-expanded="false">Dokąd?</button>
+</div>
+<button id="gdzie" aria-live="polite"></button>
+<p id="porada"></p>
+<div id="mapka" role="img" aria-label="Plan parteru z Twoją pozycją"></div>
+<button id="wejdz">Wejdź do środka</button>
+
+<footer>Przykład zrobiony bez rzutów budynku. Układ, metraże i statusy są wymyślone.<br>Otoczenie: © autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+<p id="blad" hidden></p>
+<noscript><p id="brakjs">Ten spacer potrzebuje włączonego JavaScriptu.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
