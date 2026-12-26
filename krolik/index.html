@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Królik z drukarki 3D: próbka modelu</title>
+<meta name="description" content="Zabawka, która drukuje się w całości. Głowa, łapki i nogi ruszają się od razu po zdjęciu ze stołu. Cztery kolory, bez podpór.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffcf5c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Królik z drukarki 3D: próbka modelu">
+<meta property="og:description" content="Zabawka, która drukuje się w całości. Głowa, łapki i nogi ruszają się od razu po zdjęciu ze stołu.">
+<meta property="og:image" content="https://kvartyrnyi-radar.github.io/krolik/okladka.jpg">
+<meta property="og:url" content="https://kvartyrnyi-radar.github.io/krolik/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="stol">
+  <h1>Królik</h1>
+  <p class="wstep">Drukuje się w całości. Po zdjęciu ze stołu głowa, łapki i nogi od razu się ruszają.</p>
+  <p class="rada">Kliknij łapkę, nogę albo głowę. Przeciągnij, żeby obrócić.</p>
+  <img id="zamiast" src="img/trzy_kolory.webp" alt="Trzy króliki w różnych kolorach" hidden>
+  <canvas id="scena" aria-label="Model królika, którym można obracać i poruszać"></canvas>
+  <div id="panel">
+    <div class="pozy">
+      <button id="machaj">Pomachaj</button>
+      <button id="siad">Usiądź</button>
+      <button id="loz">Połóż na stole</button>
+    </div>
+    <div class="warstwy">
+      <label for="warstwa">Warstwa <output id="ktora" for="warstwa"></output></label>
+      <input id="warstwa" type="range" min="1" max="123" value="123">
+    </div>
+    <div class="szpule">
+      <label style="--k:#b7a4ee"><input type="color" value="#b7a4ee" data-k="glowny"><span>futro</span></label>
+      <label style="--k:#fff9f0"><input type="color" value="#fff9f0" data-k="bialy"><span>brzuch</span></label>
+      <label style="--k:#ff8ea2"><input type="color" value="#ff8ea2" data-k="rozowy"><span>uszy</span></label>
+      <label style="--k:#2a2440"><input type="color" value="#2a2440" data-k="ciemny"><span>oczy</span></label>
+      <button id="zestaw">Inny zestaw</button>
+    </div>
+  </div>
+</section>
+
+<section id="srodek">
+  <img src="img/przekroj.webp" width="1700" height="1300" loading="lazy" alt="Królik przecięty na wysokości stawów: kula w głowie, czopy łapek i nóg w tułowiu">
+  <div>
+    <h2>Tak wyglądają stawy</h2>
+    <p>Królik przecięty 5 mm nad stołem. Między częściami jest 0,4 mm luzu.</p>
+    <ul>
+      <li style="--k:#8f78d8">Głowa siedzi na kuli. Obraca się dookoła i przechyla o 15° na boki.</li>
+      <li style="--k:#ff8ea2">Łapki trzyma czop w kształcie grzybka. Obracają się o pełne 360°.</li>
+      <li style="--k:#7fcfb4">Nogi chodzą od stania do siadu. Występ na biodrze nie pozwala im uciec do tyłu, dzięki temu królik ma na czym stać.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="plyta">
+  <div>
+    <h2>Sześć sztuk na jednej płycie</h2>
+    <p>Na stole 256 × 256 mm mieści się sześć królików i wieża czyszcząca. Zmian filamentu jest wtedy tyle samo co przy jednym: 51.</p>
+    <p>Kolory spotykają się tylko na 32 ze 123 warstw. Resztę drukarka robi jednym filamentem.</p>
+  </div>
+  <img src="img/na_stole.webp" width="1800" height="1350" loading="lazy" alt="Sześć królików leżących na stole drukarki">
+</section>
+
+<section id="dane">
+  <h2>Do druku</h2>
+  <dl>
+    <div><dt>Wymiary</dt><dd>70 × 102 mm, 25 mm wysokości na stole</dd></div>
+    <div><dt>Ustawienia</dt><dd>warstwa 0,2 mm, dysza 0,4 mm, bez podpór i bez brimu</dd></div>
+    <div><dt>Materiał</dt><dd>52 cm³, czyli najwyżej 65 g PLA</dd></div>
+    <div><dt>Pliki</dt><dd>3MF z czterema kolorami, STL, źródło z Blendera</dd></div>
+  </dl>
+  <div class="uczciwie">
+    <p>Model przeszedł kontrolę warstwa po warstwie: nic nie zaczyna się w powietrzu, najdłuższy mostek ma około 4 mm, żadna część nie wypada ze stawu.</p>
+    <p>To na razie obliczenia, bo nie mam własnej drukarki. Pierwszy wydruk pokaże, czy luz trzeba zwiększyć albo zmniejszyć. Obrazki na tej stronie to wizualizacje.</p>
+    <p class="pliki"><a href="pliki/krolik_4_kolory.3mf" download>Pobierz 3MF do próby (3,6 MB)</a></p>
+  </div>
+</section>
+<script type="module" src="js/krolik.js"></script>
+</body>
+</html>
