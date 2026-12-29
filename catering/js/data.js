@@ -59,11 +59,15 @@ export function seed(now = new Date()) {
     }
   }
 
+  // stałe numery pozycji: dwie karty otwarte przed pierwszą zmianą mówią wtedy o tych samych wierszach
+  let nr = 0;
+  const line = (pid, options) => ({ ...makeLine(db, pid, options), id: `p${nr += 1}` });
+
   const year = now.getFullYear();
   const order = (no, client, extra, lines) => {
     const o = { no: `${year}/${no}`, client, event: '', person: '', email: '', phone: '', date: '', time: '', place: '', receiver: '', guests: 0, needs: '', remarks: '', status: 'nowe', owner: 'Ola',
       currency: 'PLN', rate: 4.3, mode: 'marża', lines: [], versions: [], kitchen: {}, log: [], minutes: 0, loaded: {}, ...extra };
-    o.lines = lines.map(([pid, supplier, size, qty, margin, note]) => makeLine(db, pid, { supplier, size, qty, margin, note }));
+    o.lines = lines.map(([pid, supplier, size, qty, margin, note]) => line(pid, { supplier, size, qty, margin, note }));
     db.orders.push(o);
     return o;
   };
@@ -84,7 +88,7 @@ export function seed(now = new Date()) {
   saveVersion(db, main, day(-1, 15, 20));
   // klient zadzwonił po pierwszej ofercie: więcej serników i kawa
   main.lines.find((l) => l.product === 'sern').qty = 45;
-  main.lines.push(makeLine(db, 'kawa', { supplier: 's', size: 1, qty: 2, margin: 40 }));
+  main.lines.push(line('kawa', { supplier: 's', size: 1, qty: 2, margin: 40 }));
   main.log.unshift({ at: now - 46 * 60000, who: 'Ola', text: 'Kawa w termosie: nowa pozycja' }, { at: now - 48 * 60000, who: 'Ola', text: 'Sernik w kubeczku: ilość z 40 na 45' });
 
   order(117, 'Studio Próbne', { event: 'plan zdjęciowy', person: 'Piotr Próbny', ...when(6, '07:15'), place: 'ul. Wzorcowa 12, Łódź', guests: 65, status: 'u kuchni', owner: 'Tomek', minutes: 54 }, [
